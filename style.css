@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1c1c1c);
+  background-size:400% 400%;
+  animation:bgMove 15s ease infinite;
+  color:#fff;
+}
+
+body.light{
+  background:#f5f5f5;
+  color:#111;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Buttons */
+.music-btn,.theme-btn{
+  position:fixed;
+  top:20px;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  border:none;
+  cursor:pointer;
+  font-size:1.2em;
+  color:white;
+}
+
+.music-btn{ left:20px; background:#ff4d6d; }
+.theme-btn{ right:20px; background:#6c5ce7; }
+
+/* Card */
+.card{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(18px);
+  padding:45px;
+  border-radius:25px;
+  width:360px;
+  text-align:center;
+  animation:enter 1s ease;
+}
+
+@keyframes enter{
+  from{opacity:0; transform:translateY(40px) scale(.9)}
+  to{opacity:1; transform:none}
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+/* Image */
+.image-box{
+  width:160px;
+  height:160px;
+  margin:auto;
+  border-radius:50%;
+  overflow:hidden;
+  border:5px solid #ff4d6d;
+  animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 20px #ff4d6d}
+  50%{box-shadow:0 0 40px #ff758c}
+}
+
+.image-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Text */
+.typing span{
+  background:linear-gradient(90deg,#ff758c,#6c5ce7);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.about{
+  font-size:.9em;
+  opacity:.85;
+  margin-bottom:15px;
+}
+
+/* Skills */
+.skills span{
+  display:inline-block;
+  margin:6px;
+  padding:6px 12px;
+  border-radius:20px;
+  background:#ff4d6d;
+  font-size:.8em;
+}
+
+/* Social */
+.social{
+  width:50px;
+  height:50px;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  border-radius:50%;
+  margin:10px;
+  position:relative;
+}
+
+.social::after{
+  content:attr(data-tip);
+  position:absolute;
+  bottom:-30px;
+  font-size:.7em;
+  opacity:0;
+}
+
+.social:hover::after{opacity:1}
+
+/* Buttons */
+.btn-group{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+}
+
+.btn{
+  padding:12px 22px;
+  border-radius:30px;
+  background:#ff4d6d;
+  border:none;
+  cursor:pointer;
+  color:white;
+}
+
+.contact{
+  display:none;
+  margin-top:10px;
+}
